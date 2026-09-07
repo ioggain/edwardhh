@@ -175,7 +175,41 @@ internet; se verifica interceptando la llamada de red con Playwright.
 Revisar que las dos versiones de idioma quedaron iguales de actualizadas, que
 no hay imágenes rotas y que no aparece desbordamiento horizontal en móvil.
 
+## Trayectoria: "ver más"
+
+Las cinco entradas más antiguas del stack de carrera (CENALTEC, Jabil
+Academy, Lightbourn Research, La Salle, NASA/Conecta/CANACO/Coparmex)
+viven dentro de `<div id="cvMore" hidden>` y se revelan con el botón
+`#cvMoreBtn`. El div lleva su propio `display:grid; gap:...` igual al de
+`.stack`, porque envolverlas les habría quitado el espaciado del padre.
+Al abrir, el JS agrega `.in` a mano a los `.rv` internos (nunca los vio el
+IntersectionObserver por estar `hidden`).
+
+Si se agrega una entrada nueva y reciente (como la de UTCH · Docente de
+maestría, 2026), va **antes** de este bloque, en la parte siempre visible.
+
+## Aplicaciones con IA
+
+Dentro de `#/proyectos`, tras OMAH Kung Fu: tres tarjetas sin logo ni
+enlace (Process Studio, KABED, Control Tower) — aplicaciones construidas
+con inteligencia artificial, más pequeñas que iogga/EdwCorp/OMAH y sin
+foto todavía. Si alguna consigue una URL pública, se le agrega un
+`btn-row` como a las demás.
+
 ## SEO técnico
+
+`favicon.ico` (multi-resolución, generado desde `assets/icon-512.png`) vive
+en la raíz para que cualquier crawler u herramienta que lo busque por
+convención lo encuentre, además de los `<link rel="icon">` en el `<head>`.
+Si el símbolo de marca cambia, hay que regenerar este archivo también, no
+solo los PNG de `assets/`.
+
+El `Person` en JSON-LD lleva `worksFor` (Axys Global, UTCH, iogga, EdwCorp)
+y un `knowsAbout` amplio a propósito, con los términos por los que se
+quiere aparecer en buscadores: conferencista, consultoría, gestión de
+proyectos, kung fu, defensa personal, automatización de procesos. Si se
+agrega un rol o proyecto nuevo de peso, conviene sumarlo también aquí, no
+solo en el texto visible.
 
 `robots.txt` y `sitemap.xml` viven en la raíz. El sitemap lista **una sola
 URL**, la raíz (`https://www.edwardhh.com/`) — no una por sección. Es
