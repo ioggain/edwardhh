@@ -15,11 +15,11 @@ var MEDICION = {
 
   /* Google Analytics 4 — se ve como G-XXXXXXXXXX
      analytics.google.com > Administrar > Flujos de datos > tu sitio */
-  ga4: "",
+  ga4: "G-MQRYD7NR08",
 
   /* Microsoft Clarity — 10 caracteres, se ve como abc123xyz0
      clarity.microsoft.com > tu proyecto > Settings > Overview */
-  clarity: "",
+  clarity: "100f3sdfi2m",
 
   /* Meta Pixel (Facebook e Instagram) — 15 o 16 digitos
      business.facebook.com > Administrador de eventos > Conjuntos de datos */
