@@ -49,13 +49,26 @@ var MEDICION = {
     return s;
   }
 
-  /* ---------- Google Analytics 4 ---------- */
+  /* ---------- Google Analytics 4 ----------
+     Si la pagina ya trae Analytics puesto por otro lado, no se vuelve
+     a poner: se aprovecha el que ya esta. Asi nunca se cuentan dos
+     veces las visitas.                                              */
+  var yaPuesto = false;
+  try {
+    (window.dataLayer || []).forEach(function (a) {
+      if (a && a[0] === "config" && a[1] === M.ga4) yaPuesto = true;
+    });
+  } catch (e) {}
+  if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) yaPuesto = true;
+
   if (hayGA4) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    gtag("js", new Date());
-    gtag("config", M.ga4, { anonymize_ip: true });
-    cargarScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(M.ga4));
+    if (!yaPuesto) {
+      gtag("js", new Date());
+      gtag("config", M.ga4, { anonymize_ip: true });
+      cargarScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(M.ga4));
+    }
   }
 
   /* ---------- Microsoft Clarity ---------- */
